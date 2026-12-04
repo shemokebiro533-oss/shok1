@@ -257,40 +257,100 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
 }
 
-/* Carousel */
-.carousel { position: relative; overflow: hidden; }
+/* ============================================================
+   CAROUSEL — Edge-to-edge on desktop, swipeable on mobile
+   ============================================================ */
+.carousel {
+  position: relative;
+  /* Breakout of the container to go full width */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
 .carousel__track {
-  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 8px;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0 40px 8px 40px; /* Adds padding on edges so first/last slide isn't cut off */
 }
 .carousel__track::-webkit-scrollbar { display: none; }
+
 .carousel__slide {
-  flex: 0 0 min(360px, 85vw); scroll-snap-align: start;
-  background: var(--surface-raised); border: 1px solid var(--border);
-  border-radius: var(--radius); overflow: hidden; text-decoration: none;
+  /* On mobile: ~85vw. On desktop: a fixed comfortable width */
+  flex: 0 0 85vw;
+  max-width: 420px; 
+  scroll-snap-align: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
   color: var(--text);
 }
-.carousel__slide img { width: 100%; height: 220px; object-fit: cover; }
-.carousel__caption { padding: 16px; }
-.carousel__caption h3 { margin: 8px 0; }
-.carousel__arrow {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--surface-raised); border: 1px solid var(--border);
-  font-size: 1.5rem; cursor: pointer; color: var(--text);
-  display: grid; place-items: center; z-index: 2;
+
+@media (min-width: 1024px) {
+  .carousel__slide {
+    flex: 0 0 420px; /* Fixed width on desktop */
+  }
 }
-.carousel__arrow--prev { left: 8px; }
-.carousel__arrow--next { right: 8px; }
+
+.carousel__slide img { 
+  width: 100%; 
+  height: 240px; 
+  object-fit: cover; 
+}
+
+.carousel__caption { padding: 20px; }
+.carousel__caption h3 { margin: 8px 0; }
+
+/* Arrows need to be fixed to the viewport edges on full width */
+.carousel__arrow {
+  position: absolute; 
+  top: 50%; 
+  transform: translateY(-50%);
+  width: 48px; 
+  height: 48px; 
+  border-radius: 50%;
+  background: var(--surface-raised); 
+  border: 1px solid var(--border);
+  font-size: 1.5rem; 
+  cursor: pointer; 
+  color: var(--text);
+  display: grid; 
+  place-items: center; 
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
+.carousel__arrow--prev { left: 20px; }
+.carousel__arrow--next { right: 20px; }
+
 .carousel__dots {
-  display: flex; justify-content: center; gap: 8px; margin-top: 16px;
+  display: flex; 
+  justify-content: center; 
+  gap: 8px; 
+  margin-top: 20px;
 }
 .carousel__dots button {
-  width: 8px; height: 8px; border-radius: 50%; border: none;
-  background: var(--border); cursor: pointer; padding: 0;
+  width: 10px; 
+  height: 10px; 
+  border-radius: 50%; 
+  border: none;
+  background: var(--border); 
+  cursor: pointer; 
+  padding: 0;
+  transition: background .2s ease, transform .2s ease;
 }
-.carousel__dots button.is-active { background: var(--mint); }
-
+.carousel__dots button.is-active { 
+  background: var(--mint); 
+  transform: scale(1.2);
+}
 /* Gallery */
 .gallery {
   display: grid; gap: 16px;
@@ -375,23 +435,54 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .prose { max-width: 720px; margin: 0 auto 32px; }
 .project-cta { margin-top: 40px; text-align: center; }
 
-/* Partners marquee */
-.partners-marquee {
-  overflow: hidden; padding: 30px 0;
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  background: var(--surface);
+/* ============================================================
+   PARTNERS MARQUEE — Full width, larger logos
+   ============================================================ */
+.partners-marquee-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
 }
+
+.partners-marquee {
+  padding: 40px 0;
+  border-top: 1px solid var(--border); 
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
 .marquee__track {
-  display: flex; gap: 60px;
+  display: flex;
+  align-items: center;
+  gap: 80px; /* Increased gap for larger logos */
   animation: marquee 30s linear infinite;
   width: max-content;
+  padding-left: 40px; /* Prevents the first logo from cutting off */
 }
-.partners-marquee:hover .marquee__track { animation-play-state: paused; }
+
+.partners-marquee:hover .marquee__track { 
+  animation-play-state: paused; 
+}
+
 .marquee__item img {
-  height: 40px; width: auto; opacity: 0.6;
-  filter: grayscale(1); transition: filter .2s ease, opacity .2s ease;
+  height: 60px; /* Increased from 40px to 60px */
+  width: auto;
+  max-width: none; /* Prevents the global img rule from squishing it */
+  opacity: 0.5;
+  filter: grayscale(1); 
+  transition: filter .2s ease, opacity .2s ease;
 }
-.marquee__item:hover img { filter: none; opacity: 1; }
+
+.marquee__item:hover img { 
+  filter: none; 
+  opacity: 1; 
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
