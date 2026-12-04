@@ -1,0 +1,66 @@
+/* ============ Poppins Self-Hosted ============ */
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/poppins-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ Design Tokens ============ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #F7FAF8;
+  --surface-raised: #FFFFFF;
+  --text: #0E1A14;
+  --muted: #5E6F66;
+  --border: #E3EBE6;
+  --mint: #3EDD98;
+  --mint-dark: #1E9E67;
+  --mint-soft: #E7FAF1;
+  --on-mint: #07140E;
+  --shadow: 0 4px 16px rgba(14, 26, 20, 0.08);
+  --font-main: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --nav-offset: 120px;
+  --container: 1180px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1512;
+  --surface: #17201B;
+  --surface-raised: #1D2923;
+  --text: #E8F3EE;
+  --muted: #8FA39A;
+  --border: #26332C;
+  --mint: #3EDD98;
+  --mint-dark: #5BE7AC;
+  --mint-soft: #123326;
+  --on-mint: #07140E;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}

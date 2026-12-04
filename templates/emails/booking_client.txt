@@ -1,0 +1,9 @@
+Thank you, {{ booking.name }}!
+
+We've received your booking request and will be in touch shortly.
+
+Service: {{ booking.service }}
+Preferred Date: {{ booking.preferred_date }}
+Preferred Time: {{ booking.preferred_time }}
+
+— The Shok Team

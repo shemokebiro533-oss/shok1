@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<article class="section container">
+  <a href="{% url 'portfolio:list' %}" class="back-link">← Back to Portfolio</a>
+  <header class="project-header">
+    <span class="tag">{{ project.category }}</span>
+    <h1>{{ project.title }}</h1>
+    {% if project.completion_date %}<p class="muted">Completed {{ project.completion_date|date:"F Y" }}</p>{% endif %}
+  </header>
+  {% if project.cover_image %}
+    <img class="project-cover" src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+  {% endif %}
+  <div class="prose">{{ project.full_description|linebreaks }}</div>
+
+  {% if project.images.all %}
+    <h2>Gallery</h2>
+    <div class="gallery">
+      {% for img in project.images.all %}
+        <img src="{{ img.image.url }}" alt="{{ img.caption }}" loading="lazy">
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="project-cta">
+    <a href="{% url 'bookings:pricing' %}" class="btn btn--mint btn--lg">Book a Project</a>
+  </div>
+</article>
+{% endblock %}

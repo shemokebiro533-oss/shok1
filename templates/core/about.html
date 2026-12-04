@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section container">
+  <h1 class="reveal">About Shok</h1>
+  <p class="hero__lead reveal">{{ site.why_us_text|default:"Shok is a design and development studio focused on building clean, effective digital products." }}</p>
+</section>
+
+<!-- GALLERY -->
+{% if gallery %}
+<section class="section container">
+  <div class="section__head">
+    <h2>Selected Work</h2>
+    <p>A closer look at recent projects.</p>
+  </div>
+  <div class="gallery" data-gallery>
+    {% for g in gallery %}
+      <button class="gallery__item" data-full="{{ g.image.url }}" data-caption="{{ g.caption }}" aria-label="View {{ g.caption|default:'image' }}">
+        <img src="{{ g.image.url }}" alt="{{ g.caption }}" loading="lazy">
+      </button>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" data-lightbox aria-hidden="true">
+  <button class="lightbox__close" aria-label="Close">×</button>
+  <button class="lightbox__prev" aria-label="Previous">‹</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button class="lightbox__next" aria-label="Next">›</button>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/lightbox.js' %}" defer></script>
+{% endblock %}

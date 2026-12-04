@@ -1,0 +1,149 @@
+/* ============================================================
+   NAVBAR — floating island
+   ============================================================ */
+
+.navbar {
+  position: fixed; z-index: 100;
+  left: 50%; transform: translateX(-50%);
+  width: min(92vw, 420px);
+  bottom: 12px;
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform .25s ease;
+}
+
+.navbar__island {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow .2s ease, background-color .25s ease, border-color .25s ease;
+}
+
+/* Stronger shadow after scroll (toggled by navbar.js) */
+.navbar--scrolled .navbar__island {
+  box-shadow: 0 8px 28px rgba(14, 26, 20, .16);
+}
+
+/* ============================================================
+   LOGO — blends into the island in both themes
+   ============================================================ */
+.navbar__logo {
+  display: none;                 /* hidden on mobile, shown ≥1024px */
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  line-height: 0;                /* kill inline descender gap */
+}
+
+.navbar__logo img {
+  display: block;
+  width: clamp(72px, 8vw, 96px);
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: opacity .2s ease;
+}
+
+/* Theme swap — no JS, no flash */
+.navbar__logo .logo-light { display: block; }
+.navbar__logo .logo-dark  { display: none;  }
+
+:root[data-theme="dark"] .navbar__logo .logo-light { display: none;  }
+:root[data-theme="dark"] .navbar__logo .logo-dark  { display: block; }
+
+.navbar__logo:hover img { opacity: .92; }
+
+/* ============================================================
+   Nav links
+   ============================================================ */
+.navbar__links {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex: 1; justify-content: space-around; gap: 2px;
+}
+
+.navbar__link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; min-height: 44px;
+  padding: 8px; border-radius: 999px;
+  color: var(--muted); text-decoration: none;
+  font-weight: 500; font-size: .875rem;
+  position: relative;
+  transition: color .2s ease, background-color .2s ease, transform .15s ease;
+}
+.navbar__link span { display: none; }
+.navbar__link.is-active { color: var(--mint-dark); background: var(--mint-soft); }
+.navbar__link.is-active span { display: inline; }
+.navbar__link:active { transform: scale(.96); }
+.navbar__link svg { flex-shrink: 0; }
+
+/* ============================================================
+   Actions (theme toggle + CTA)
+   ============================================================ */
+.navbar__actions {
+  display: flex; align-items: center; gap: 6px;
+  border-left: 1px solid var(--border); padding-left: 6px;
+}
+.navbar__cta { display: none; }
+
+/* Theme toggle -------------------------------------------------- */
+.theme-toggle {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  display: grid; place-items: center; cursor: pointer;
+  color: var(--muted); position: relative;
+  transition: border-color .2s ease, color .2s ease, transform .15s ease;
+}
+.theme-toggle:hover { color: var(--mint-dark); border-color: var(--mint-dark); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle__icons { position: relative; width: 20px; height: 20px; }
+.theme-toggle .icon {
+  position: absolute; inset: 0;
+  transition: opacity .25s ease-out, transform .25s ease-out;
+}
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .icon-sun  { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(.6); }
+
+/* ============================================================
+   Desktop (≥ 1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .navbar {
+    top: 16px; bottom: auto;
+    width: min(94vw, 1100px);
+  }
+  .navbar__island {
+    padding: 8px 18px;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .navbar__logo { display: inline-flex; }
+  .navbar__links {
+    justify-content: center; gap: 4px; flex: 0 1 auto;
+  }
+  .navbar__link { padding: 10px 16px; }
+  .navbar__link span { display: inline; }
+  .navbar__cta { display: inline-flex; }
+  .navbar__actions { border-left: none; padding-left: 0; gap: 12px; }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar__island,
+  .navbar__link,
+  .theme-toggle,
+  .theme-toggle .icon,
+  .navbar__logo img {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+New Booking Received
+
+Name: {{ booking.name }}
+Email: {{ booking.email }}
+Phone: {{ booking.phone }}
+Service: {{ booking.service }}
+Date: {{ booking.preferred_date }} at {{ booking.preferred_time }}
+Message: {{ booking.message }}
+
+Admin: {{ admin_url }}

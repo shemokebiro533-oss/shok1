@@ -1,0 +1,19 @@
+{% if nav_partners %}
+<section class="partners-marquee" aria-label="Partners">
+  <div class="marquee__track">
+    {% for p in nav_partners %}
+      <div class="marquee__item">
+        {% if p.website_url %}<a href="{{ p.website_url }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy">
+        {% if p.website_url %}</a>{% endif %}
+      </div>
+    {% endfor %}
+    {# duplicate for seamless loop #}
+    {% for p in nav_partners %}
+      <div class="marquee__item" aria-hidden="true">
+        <img src="{{ p.logo.url }}" alt="" loading="lazy">
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

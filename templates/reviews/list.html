@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <h1>Testimonials</h1>
+  <div class="testimonials">
+    {% for t in testimonials %}
+      <blockquote class="testimonial card">
+        <div class="testimonial__stars">{% for i in "12345"|make_list %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <p>"{{ t.message }}"</p>
+        <footer><strong>{{ t.client_name }}</strong>{% if t.role_company %}<span> — {{ t.role_company }}</span>{% endif %}</footer>
+      </blockquote>
+    {% empty %}
+      <p class="muted">No testimonials yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

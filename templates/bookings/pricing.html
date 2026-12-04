@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section container">
+  <h1 class="reveal">Pricing & Booking</h1>
+  <p class="hero__lead">Transparent pricing. Book a slot and we'll confirm within 24 hours.</p>
+
+  <div class="pricing-grid">
+    {% for s in services %}
+      <div class="pricing-card card reveal {% if forloop.counter == 2 %}pricing-card--featured{% endif %}">
+        <h3>{{ s.name }}</h3>
+        <div class="pricing-card__price">${{ s.price|floatformat:0 }}<span>{% if s.duration %} / {{ s.duration }}{% endif %}</span></div>
+        <p>{{ s.description }}</p>
+        <ul class="pricing-card__features">
+          {% for f in s.feature_list %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% empty %}
+      <p class="muted">No services available yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="booking-section card">
+    <h2>Book an Appointment</h2>
+    <form method="post" action="{% url 'bookings:book' %}" class="booking-form" novalidate>
+      {% csrf_token %}
+      {{ form.website }} {# honeypot #}
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="id_name">Name</label>
+          {{ form.name }}
+          {% if form.name.errors %}<div class="error">{{ form.name.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="id_email">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="error">{{ form.email.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="id_phone">Phone</label>
+          {{ form.phone }}
+          {% if form.phone.errors %}<div class="error">{{ form.phone.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="id_service">Service</label>
+          {{ form.service }}
+          {% if form.service.errors %}<div class="error">{{ form.service.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="id_preferred_date">Preferred Date</label>
+          {{ form.preferred_date }}
+          {% if form.preferred_date.errors %}<div class="error">{{ form.preferred_date.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="id_preferred_time">Preferred Time</label>
+          {{ form.preferred_time }}
+          {% if form.preferred_time.errors %}<div class="error">{{ form.preferred_time.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="form-field form-field--full">
+          <label for="id_message">Message (optional)</label>
+          {{ form.message }}
+        </div>
+      </div>
+      <button type="submit" class="btn btn--mint btn--lg">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

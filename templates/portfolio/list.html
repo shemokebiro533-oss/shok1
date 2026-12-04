@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section container">
+  <h1 class="reveal">Portfolio</h1>
+  {% if profile.bio %}
+    <div class="profile-card reveal">
+      {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.name }}">{% endif %}
+      <div>
+        <h2>{{ profile.name }}</h2>
+        {% if profile.title %}<p class="muted">{{ profile.title }}</p>{% endif %}
+        <p>{{ profile.bio }}</p>
+               {% if profile.skills %}
+          <ul class="skills">
+            {% for skill in profile.get_skills_list %}
+              <li class="tag">{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="filter-bar">
+    <a href="{% url 'portfolio:list' %}" class="chip {% if not active_category %}is-active{% endif %}">All</a>
+    {% for c in categories %}
+      <a href="?category={{ c|urlencode }}" class="chip {% if active_category == c %}is-active{% endif %}">{{ c }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="project-grid">
+    {% for p in projects %}
+      <a href="{{ p.get_absolute_url }}" class="project-card card reveal">
+        {% if p.cover_image %}<img src="{{ p.cover_image.url }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        <div class="project-card__body">
+          <span class="tag">{{ p.category }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.short_description }}</p>
+        </div>
+      </a>
+    {% empty %}
+      <p class="muted">No projects yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

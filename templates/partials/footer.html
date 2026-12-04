@@ -1,0 +1,39 @@
+{% load static %}
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+     <a href="{% url 'core:home' %}" class="footer__logo-link" aria-label="Shok home">
+  <img src="{% static 'img/logo.png' %}" alt="Shok" class="footer__logo">
+</a>
+      <p class="footer__tagline">{{ site.tagline|default:"Professional portfolio & booking." }}</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li><a href="{% url 'portfolio:list' %}">Portfolio</a></li>
+        <li><a href="{% url 'core:about' %}">About</a></li>
+        <li><a href="{% url 'bookings:pricing' %}">Pricing & Booking</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        {% if site.owner_email %}<li>{{ site.owner_email }}</li>{% endif %}
+        {% if site.phone %}<li>{{ site.phone }}</li>{% endif %}
+        {% if site.address %}<li>{{ site.address }}</li>{% endif %}
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul class="footer__social">
+        {% if site.instagram_url %}<li><a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+        {% if site.linkedin_url %}<li><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+        {% if site.twitter_url %}<li><a href="{{ site.twitter_url }}" target="_blank" rel="noopener">Twitter</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom container">
+    &copy; {% now "Y" %} {{ site.site_name|default:"Shok" }}. All rights reserved.
+  </div>
+</footer>

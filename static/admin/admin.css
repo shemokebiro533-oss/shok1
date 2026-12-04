@@ -1,0 +1,202 @@
+/* ============================================================
+   DJANGO ADMIN — SHOK THEME OVERRIDE
+   ============================================================ */
+
+:root {
+  /* Map Django's internal variables to Shok's palette */
+  --primary: #1E9E67;       /* Mint Dark */
+  --secondary: #3EDD98;     /* Mint */
+  --accent: #3EDD98;        /* Mint */
+  --primary-fg: #07140E;    /* On Mint */
+
+  --body-fg: #0E1A14;       /* Text */
+  --body-bg: #FFFFFF;       /* Bg */
+  --body-quiet-color: #5E6F66; /* Muted */
+
+  --header-color: #0E1A14;
+  --header-bg: #F7FAF8;     /* Surface */
+  --header-link-color: #1E9E67;
+
+  --breadcrumbs-fg: #5E6F66;
+  --breadcrumbs-link-fg: #1E9E67;
+  --breadcrumbs-bg: #F7FAF8;
+
+  --link-fg: #1E9E67;
+  --link-hover-color: #3EDD98;
+  --link-selected-fg: #3EDD98;
+
+  --hairline-color: #E3EBE6; /* Border */
+  --border-color: #E3EBE6;
+
+  --error-fg: #d9534f;
+
+  --message-success-bg: #E7FAF1;
+  --message-warning-bg: #FFF3CD;
+  --message-error-bg: #F8D7DA;
+
+  --darkened-bg: #F7FAF8;
+  --selected-bg: #E7FAF1;
+  --selected-row: #E7FAF1;
+
+  --button-fg: #07140E;
+  --button-bg: #3EDD98;
+  --button-hover-bg: #1E9E67;
+  --default-button-bg: #1E9E67;
+  --default-button-hover-bg: #3EDD98;
+
+  --close-button-bg: #E3EBE6;
+  --close-button-hover-bg: #5E6F66;
+
+  --delete-button-bg: #d9534f;
+  --delete-button-hover-bg: #c9302c;
+
+  /* Custom Shok variables */
+  --admin-bg: #FFFFFF;
+  --admin-surface: #F7FAF8;
+  --admin-text: #0E1A14;
+  --admin-muted: #5E6F66;
+  --admin-border: #E3EBE6;
+  --admin-mint: #3EDD98;
+  --admin-mint-dark: #1E9E67;
+}
+
+/* Dark Theme mapping */
+html[data-theme="dark"] {
+  --primary: #5BE7AC;
+  --secondary: #3EDD98;
+  --accent: #3EDD98;
+  --primary-fg: #07140E;
+
+  --body-fg: #E8F3EE;
+  --body-bg: #0F1512;
+  --body-quiet-color: #8FA39A;
+
+  --header-color: #E8F3EE;
+  --header-bg: #17201B;
+  --header-link-color: #5BE7AC;
+
+  --breadcrumbs-fg: #8FA39A;
+  --breadcrumbs-link-fg: #5BE7AC;
+  --breadcrumbs-bg: #17201B;
+
+  --link-fg: #5BE7AC;
+  --link-hover-color: #3EDD98;
+  --link-selected-fg: #3EDD98;
+
+  --hairline-color: #26332C;
+  --border-color: #26332C;
+
+  --darkened-bg: #17201B;
+  --selected-bg: #123326;
+  --selected-row: #123326;
+
+  --button-bg: #3EDD98;
+  --button-hover-bg: #5BE7AC;
+  --default-button-bg: #3EDD98;
+
+  --admin-bg: #0F1512;
+  --admin-surface: #17201B;
+  --admin-text: #E8F3EE;
+  --admin-muted: #8FA39A;
+  --admin-border: #26332C;
+}
+
+/* Base Font & Body */
+body {
+  font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif !important;
+  background-color: var(--admin-bg) !important;
+  color: var(--admin-text) !important;
+}
+
+/* Header */
+#header {
+  background: var(--admin-surface) !important;
+  color: var(--admin-text) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+#branding h1, #branding h1 a {
+  font-weight: 700;
+  color: var(--admin-text) !important;
+}
+#user-tools, #user-tools a {
+  color: var(--admin-muted) !important;
+}
+#user-tools a:hover {
+  color: var(--admin-mint-dark) !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+  background: var(--admin-bg) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+
+/* Modules (Cards) */
+.module {
+  background: var(--admin-surface) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.module h2, .module caption, .inline-group h2 {
+  background: var(--admin-mint-dark) !important;
+  color: #07140E !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+}
+
+/* Forms & Inputs */
+input, textarea, select, .vTextField {
+  background: var(--admin-bg) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 6px !important;
+  color: var(--admin-text) !important;
+  padding: 8px 10px !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--admin-mint) !important;
+  outline: 2px solid var(--admin-mint-soft, #E7FAF1) !important;
+}
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--admin-mint) !important;
+  color: #07140E !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  padding: 10px 20px !important;
+  border: none !important;
+  transition: transform 0.15s ease !important;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+  background: var(--admin-mint-dark) !important;
+  color: #07140E !important;
+  transform: translateY(-1px);
+}
+.button.default, input[type=submit].default {
+  background: var(--admin-mint-dark) !important;
+  color: #07140E !important;
+}
+.button.default:hover, input[type=submit].default:hover {
+  background: var(--admin-mint) !important;
+}
+
+/* Table overrides */
+#result_list {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+}
+#result_list thead th {
+  background: var(--admin-surface) !important;
+  color: var(--admin-text) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+#result_list tbody tr {
+  background: var(--admin-bg) !important;
+  color: var(--admin-text) !important;
+}
+#result_list tbody tr:hover {
+  background: var(--admin-surface) !important;
+}
